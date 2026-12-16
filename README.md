@@ -1,7 +1,7 @@
 # beCPG Artworks – Annotation, Comparison and Digital Signature for Alfresco
 
 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL_v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
-[![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://www.oracle.com/java/)
+[![Java](https://img.shields.io/badge/Java-21+-orange.svg)](https://www.oracle.com/java/)
 [![Maven](https://img.shields.io/badge/Maven-3+-red.svg)](https://maven.apache.org/)
 [![GitHub issues](https://img.shields.io/github/issues/becpg/becpg-artworks)](https://github.com/becpg/becpg-artworks/issues)
 [![GitHub stars](https://img.shields.io/github/stars/becpg/becpg-artworks)](https://github.com/becpg/becpg-artworks/stargazers)
@@ -82,8 +82,8 @@ Internal signature using **PDFTron** and **PDFBox**, or external via **DocuSign*
 ## 🛠️ Installation
 
 ### Prerequisites
-- Alfresco Community 25.3+
-- Java 17+
+- Alfresco Community 26.3+ (beCPG 26.3.0)
+- Java 21+
 - Maven 3.3.0+
 
 ### Build

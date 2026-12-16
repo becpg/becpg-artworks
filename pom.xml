@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>fr.becpg.artworks</groupId>
     <artifactId>becpg-artworks</artifactId>
-    <version>25.3.0.18-SNAPSHOT</version>
+    <version>26.3.0.0-SNAPSHOT</version>
     <name>becpg-artworks</name>
     <description>Annotation, comparison and digital signature of artworks for Alfresco and beCPG</description>
     <packaging>pom</packaging>
@@ -88,13 +88,16 @@
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
+        <!-- Alfresco 26.3 runs on Java 21 -->
+        <maven.compiler.release>21</maven.compiler.release>
+
         <!-- Properties used in dependency declarations, you don't need to change these -->
         <alfresco.groupId>org.alfresco</alfresco.groupId>
         <alfresco.bomDependencyArtifactId>acs-community-packaging</alfresco.bomDependencyArtifactId>
-        <alfresco.platform.version>25.2.0</alfresco.platform.version>
+        <alfresco.platform.version>26.3.0</alfresco.platform.version>
         <alfresco.platform.docker.user>alfresco</alfresco.platform.docker.user>
-        <alfresco.share.version>25.2.0.46</alfresco.share.version>
-        <alfresco.share.docker.version>25.2.0</alfresco.share.docker.version>
+        <alfresco.share.version>26.3.0.110</alfresco.share.version>
+        <alfresco.share.docker.version>26.3.0</alfresco.share.docker.version>
         
         <!-- Docker images -->
         <docker.acs.image>alfresco/alfresco-content-repository-community</docker.acs.image>
@@ -206,6 +209,11 @@
     <build>
         <pluginManagement>
             <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.14.0</version>
+                </plugin>
                 <!--
                     Build an AMP if 3rd party libs are needed by the extensions
                     JARs are the default artifact produced in your modules, if you want to build an amp for each module
@@ -478,50 +486,16 @@
 		</extensions>
     </build>
 
-    <profiles>
-        <profile>
-            <id>java8</id>
-            <activation>
-                <jdk>[1.8,11.0)</jdk>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <version>3.16.0</version>
-                        <configuration>
-                            <source>1.8</source>
-                            <target>1.8</target>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-        <profile>
-            <id>java11</id>
-            <activation>
-                <jdk>[11.0,)</jdk>
-            </activation>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-compiler-plugin</artifactId>
-                        <version>3.16.0</version>
-                        <configuration>
-                            <release>11</release>
-                        </configuration>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-    </profiles>
 
     <!--
         Alfresco Maven Repositories
         -->
     <repositories>
+        <!-- The Alfresco 26.3 artifacts are only published on the Hyland repository -->
+        <repository>
+            <id>hyland-alfresco-public</id>
+            <url>https://artifacts.hyland.dev/public/alfresco-public/maven</url>
+        </repository>
         <repository>
             <id>alfresco-public</id>
             <url>https://artifacts.alfresco.com/nexus/content/groups/public</url>

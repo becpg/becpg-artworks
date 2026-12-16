@@ -1,8 +1,8 @@
 steps:
-  - name: maven:3-openjdk-17
+  - name: maven:3.9-eclipse-temurin-21
     entrypoint: mvn
     args: ['deploy','-DskipITs=true']
-  - name: maven:3-openjdk-17
+  - name: maven:3.9-eclipse-temurin-21
     entrypoint: bash
     args:
       - '-c'
